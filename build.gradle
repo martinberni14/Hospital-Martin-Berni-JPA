@@ -1,0 +1,52 @@
+// 1. Plugins: Se quita Kotlin y se añade 'application' para poder ejecutar el proyecto.
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+// 2. Configuración de la aplicación: Especifica que la clase Main es el punto de entrada.
+application {
+    mainClass = 'org.example.Main' // <-- Actualiza esto con el nombre del paquete
+}
+
+// 3. Dependencias: Limpiadas, sin duplicados y con las versiones de la rúbrica.
+dependencies {
+    // Lombok (para reducir código boilerplate) [cite: 281, 282]
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+
+    // Jakarta Persistence (JPA) y Hibernate [cite: 283, 284]
+    implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+    implementation 'org.hibernate.orm:hibernate-core:6.4.4.Final'
+
+    // Base de Datos H2 [cite: 285]
+    runtimeOnly 'com.h2database:h2:2.2.224'
+
+    // Logger para que Hibernate muestre las consultas SQL [cite: 286]
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+
+    // Dependencias para testing con JUnit 5
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+
+}
+
+// Configuración para que el compilador de Java use codificación UTF-8 [cite: 271, 272, 273]
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+// Configuración para que el runner de tests use JUnit Platform (para JUnit 5)
+test {
+    useJUnitPlatform()
+}
